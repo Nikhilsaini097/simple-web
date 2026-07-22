@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Validation</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 50px;
+    }
+    .error {
+        color: red;
+        font-size: 0.9em;
+    }
+    form {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 5px;
+        max-width: 400px;
+        margin: auto;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+    }
+    input[type="submit"] {
+        padding: 10px 20px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    input[type="submit"]:hover {
+        background-color: #45a049;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form id="myForm" onsubmit="return validateForm()">
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username">
+    <div id="usernameError" class="error"></div>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+    <div id="emailError" class="error"></div>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password">
+    <div id="passwordError" class="error"></div>
+
+    <input type="submit" value="Submit">
+</form>
+
+
+<script>
+function validateForm() {
+
+    var username = document.getElementById("username").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    document.getElementById("usernameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passwordError").innerHTML = "";
+
+    var valid = true;
+
+    // Username validation
+    if (username === "") {
+        document.getElementById("usernameError").innerHTML = "Username is required";
+        valid = false;
+    }
+
+    // Email validation
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Please enter a valid email";
+        valid = false;
+    }
+
+    // Password validation
+    if (password === "") {
+        document.getElementById("passwordError").innerHTML = "Password is required";
+        valid = false;
+    } 
+    else if (password.length < 6) {
+        document.getElementById("passwordError").innerHTML = "Password must be at least 6 characters long";
+        valid = false;
+    }
+
+    return valid; 
+}
+</script>
+
+</body>
+</html>
